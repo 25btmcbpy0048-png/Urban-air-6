@@ -24,10 +24,10 @@ export const ZoneCard = memo(function ZoneCard({ zone, isSelected, onSelect }: Z
   return (
     <article
       aria-label={`${zone.zoneName} air quality status`}
-      className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 transition-all ${
+      className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 transition-all backdrop-blur-md ${
         isSelected
-          ? 'bg-slate-900/90 border-emerald-500 shadow-lg shadow-emerald-950/40'
-          : 'bg-slate-900/60 border-slate-700/50 hover:border-slate-600'
+          ? 'bg-slate-900/90 border-teal-400 shadow-lg shadow-teal-950/50 ring-1 ring-teal-400/30'
+          : 'bg-slate-900/60 border-slate-700/50 hover:border-teal-500/40 hover:bg-slate-900/80'
       }`}
     >
       <div className="flex items-start justify-between gap-2">

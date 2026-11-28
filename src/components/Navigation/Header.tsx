@@ -35,22 +35,22 @@ export const Header = memo(function Header() {
   return (
     <header
       aria-label="AeroGuard AI application header"
-      className="sticky top-0 z-40 bg-[#020817]/95 backdrop-blur-md border-b border-slate-800"
+      className="sticky top-0 z-40 bg-[#040b14]/85 backdrop-blur-xl border-b border-teal-500/15 shadow-lg shadow-slate-950/50"
     >
       <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
         {/* Brand Logo & Telemetry Indicator */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-xl shadow-lg shadow-emerald-950/50">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 via-emerald-500 to-cyan-500 flex items-center justify-center text-xl shadow-lg shadow-teal-950/60 ring-1 ring-white/20">
             🛡️
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-base font-black text-white tracking-tight">
+              <span className="text-base font-black tracking-tight aurora-gradient-text">
                 {t.appTitle || 'AeroGuard AI'}
               </span>
-              <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-500/30">
+              <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-950/90 text-teal-300 border border-teal-400/35">
                 <span
-                  className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"
+                  className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse"
                   aria-hidden="true"
                 />
                 LIVE
@@ -142,10 +142,10 @@ export const Header = memo(function Header() {
                 aria-selected={isActive}
                 aria-controls={`panel-${tab.id}`}
                 onClick={() => setActiveTab(tab.id)}
-                className={`relative flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-inset ${
+                className={`relative flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:ring-inset ${
                   isActive
-                    ? 'text-white bg-slate-800/70 border-b-2 border-emerald-500 shadow-sm'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/30'
+                    ? 'text-white bg-gradient-to-b from-teal-500/20 to-slate-900/80 border-b-2 border-teal-400 shadow-sm shadow-teal-950/40'
+                    : 'text-slate-400 hover:text-teal-200 hover:bg-slate-800/40'
                 }`}
               >
                 <span aria-hidden="true">{tab.icon}</span>

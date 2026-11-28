@@ -53,7 +53,7 @@ export const DailyRoutineOptimizer = memo(function DailyRoutineOptimizer() {
       aria-label="GenAI Daily Routine and Exposure Optimizer"
       className="flex flex-col gap-6 fade-in"
     >
-      <div className="bg-slate-900/70 border border-slate-700/50 rounded-3xl p-6 backdrop-blur-md flex flex-col gap-5">
+      <div className="glass-card rounded-3xl p-6 flex flex-col gap-5">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h2 className="text-xl font-black text-white flex items-center gap-2">

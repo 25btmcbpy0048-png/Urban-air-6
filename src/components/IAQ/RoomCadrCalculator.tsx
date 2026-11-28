@@ -38,7 +38,7 @@ export const RoomCadrCalculator = memo(function RoomCadrCalculator({
   onCadrChange,
 }: RoomCadrCalculatorProps) {
   return (
-    <div className="bg-slate-900/70 border border-slate-700/50 rounded-3xl p-6 backdrop-blur-md flex flex-col gap-5">
+    <div className="glass-card rounded-3xl p-6 flex flex-col gap-5">
       <div>
         <h2 className="text-xl font-black text-white flex items-center gap-2">
           <span aria-hidden="true">💨</span> Room CADR & Indoor Air Quality (IAQ) Calculator

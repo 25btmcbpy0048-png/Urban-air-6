@@ -1,16 +1,36 @@
 @import 'tailwindcss';
 
 :root {
-  --stadium-bg: #020817;
-  --stadium-surface: #0f172a;
+  color-scheme: dark;
+  --stadium-bg: #040b14;
+  --stadium-surface: #091526;
+  --stadium-surface-elevated: #0f2036;
   --stadium-green: #10b981;
+  --stadium-teal: #14b8a6;
   --stadium-blue: #0ea5e9;
+  --stadium-cyan: #22d3ee;
   --stadium-gold: #f59e0b;
   --stadium-red: #ef4444;
+  --in-oklab: ;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+  }
 }
 
 body {
   background-color: var(--stadium-bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(20, 184, 166, 0.16), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 88% 8%, rgba(14, 165, 233, 0.14), transparent 55%),
+    radial-gradient(circle, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    28px 28px;
+  background-attachment: fixed;
   color: #f1f5f9;
   font-family:
     'Inter',
@@ -18,21 +38,37 @@ body {
     -apple-system,
     sans-serif;
   overflow-x: hidden;
+  scrollbar-color: rgba(20, 184, 166, 0.4) var(--stadium-bg);
+  scrollbar-width: thin;
 }
 
 /* WCAG 2.4.7 Focus Visible */
 :focus-visible {
-  outline: 2px solid var(--stadium-green);
+  outline: 2px solid var(--stadium-cyan);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .glass-card {
-  background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(148, 163, 184, 0.1);
-  border-radius: 1rem;
+  background: linear-gradient(
+    145deg var(--in-oklab),
+    rgba(15, 32, 54, 0.78),
+    rgba(9, 21, 38, 0.88)
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(45, 212, 191, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 32px -12px rgba(2, 6, 23, 0.75);
+  border-radius: 1.25rem;
+}
+
+.aurora-gradient-text {
+  background: linear-gradient(90deg var(--in-oklab), #5eead4, #38bdf8, #34d399);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 @keyframes fadeIn {
@@ -52,4 +88,23 @@ body {
 
 .font-arabic {
   font-family: 'Noto Sans Arabic', Tahoma, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .glass-card {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  .aurora-gradient-text {
+    background: none;
+    color: CanvasText;
+  }
 }

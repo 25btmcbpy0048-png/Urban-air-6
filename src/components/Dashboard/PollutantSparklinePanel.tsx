@@ -32,7 +32,7 @@ export const PollutantSparklinePanel = memo(function PollutantSparklinePanel({
   pollutantBreakdown,
 }: PollutantSparklinePanelProps) {
   return (
-    <div className="lg:col-span-5 bg-slate-900/60 rounded-3xl border border-slate-700/50 p-6 flex flex-col justify-between gap-4">
+    <div className="lg:col-span-5 glass-card rounded-3xl p-6 flex flex-col justify-between gap-4">
       <div>
         <h2 className="text-lg font-bold text-white flex items-center gap-2">
           <span aria-hidden="true">📈</span> Pollutant Trend Sparklines

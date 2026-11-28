@@ -30,7 +30,7 @@ export const TelemetryHeroBanner = memo(function TelemetryHeroBanner({
   onSimulateCleanse,
 }: TelemetryHeroBannerProps) {
   return (
-    <div className="bg-slate-900/70 border border-slate-700/50 rounded-3xl p-6 relative overflow-hidden backdrop-blur-md">
+    <div className="glass-card rounded-3xl p-6 relative overflow-hidden">
       <div
         className={`absolute -right-24 -top-24 w-80 h-80 rounded-full blur-3xl opacity-20 pointer-events-none ${aqiStyle.glowBgClass}`}
       />

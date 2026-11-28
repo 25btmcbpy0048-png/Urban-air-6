@@ -21,7 +21,7 @@ const AppShell = memo(function AppShell() {
 
   return (
     <div
-      className={`min-h-screen bg-[#020817] text-slate-100 flex flex-col justify-between ${
+      className={`min-h-screen bg-transparent text-slate-100 flex flex-col justify-between ${
         accessibilityMode === 'high-contrast' ? 'contrast-125' : ''
       }`}
     >
@@ -49,7 +49,7 @@ const AppShell = memo(function AppShell() {
       {/* 4. Footer Landmark */}
       <footer
         aria-label="Application footer"
-        className="border-t border-slate-800 bg-[#020817]/80 py-6 text-xs text-slate-500"
+        className="border-t border-teal-500/15 bg-[#040b14]/85 backdrop-blur-md py-6 text-xs text-slate-400"
       >
         <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">

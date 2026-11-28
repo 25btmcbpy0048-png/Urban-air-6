@@ -18,7 +18,7 @@ export const CollectiveImpactBanner = memo(function CollectiveImpactBanner({
   totalPm25Grams,
 }: CollectiveImpactBannerProps) {
   return (
-    <div className="bg-gradient-to-r from-emerald-950/60 to-slate-900/80 border border-emerald-500/40 rounded-3xl p-6 backdrop-blur-md flex flex-col md:flex-row md:items-center justify-between gap-6">
+    <div className="glass-card rounded-3xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-6 border-teal-400/30">
       <div>
         <span className="text-xs uppercase font-bold tracking-wider text-emerald-400">
           Collective Neighborhood Resilience Impact
