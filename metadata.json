@@ -22,11 +22,36 @@
     "failedTests": 0,
     "passRatePercent": 100,
     "suites": [
-      { "name": "aqi.test.ts", "purpose": "Pure Mathematical Unit & EPA Breakpoint Tests", "tests": 42, "status": "passed" },
-      { "name": "routing.test.ts", "purpose": "Dijkstra Lowest-Exposure Path & Hook State", "tests": 7, "status": "passed" },
-      { "name": "api.test.ts", "purpose": "Live Backend HTTP, Type Guards & Security Headers", "tests": 10, "status": "passed" },
-      { "name": "rendering.test.tsx", "purpose": "Component Landmarks & Screen Reader Twin Representations", "tests": 8, "status": "passed" },
-      { "name": "dom.test.tsx", "purpose": "DOM Interactions, Pledges, Simulations & Selectors", "tests": 7, "status": "passed" }
+      {
+        "name": "aqi.test.ts",
+        "purpose": "Pure Mathematical Unit & EPA Breakpoint Tests",
+        "tests": 42,
+        "status": "passed"
+      },
+      {
+        "name": "routing.test.ts",
+        "purpose": "Dijkstra Lowest-Exposure Path & Hook State",
+        "tests": 7,
+        "status": "passed"
+      },
+      {
+        "name": "api.test.ts",
+        "purpose": "Live Backend HTTP, Type Guards & Security Headers",
+        "tests": 10,
+        "status": "passed"
+      },
+      {
+        "name": "rendering.test.tsx",
+        "purpose": "Component Landmarks & Screen Reader Twin Representations",
+        "tests": 8,
+        "status": "passed"
+      },
+      {
+        "name": "dom.test.tsx",
+        "purpose": "DOM Interactions, Pledges, Simulations & Selectors",
+        "tests": 7,
+        "status": "passed"
+      }
     ]
   },
   "linterSummary": {

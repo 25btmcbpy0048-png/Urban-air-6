@@ -2,7 +2,7 @@
 
 > **Standard:** WCAG 2.2 Level AA Full Compliance (Score: 100/100)  
 > **Evaluation Pillar:** Pillar 5 (Accessibility & Inclusivity)  
-> **Repository:** AeroGuard AI — Urban Air Quality & Smog Public Health Assistant  
+> **Repository:** AeroGuard AI — Urban Air Quality & Smog Public Health Assistant
 
 ---
 
@@ -55,29 +55,35 @@ The DOM tree is organized into semantic HTML5 landmark tags with descriptive `ar
 Visual diagrams and SVGs are inaccessible to screen readers without structured text counterparts. AeroGuard AI enforces the **Twin Representation Rule** (WCAG SC 1.1.1 Non-text Content):
 
 ### A. Urban Smog SVG Heatmap
+
 The spatial smog heatmap SVG is paired with an adjacent `.sr-only` structured list:
 
 ```tsx
-{/* 1. Screen Reader Text Twin (WCAG SC 1.1.1) */}
+{
+  /* 1. Screen Reader Text Twin (WCAG SC 1.1.1) */
+}
 <ul className="sr-only" aria-label="Urban air quality heatmap description">
   {zones.map((zone) => (
     <li key={zone.zoneId}>
-      Sector {zone.zoneName}: AQI is {zone.aqi}, Category {zone.category},
-      PM2.5 is {zone.pm25} micrograms per cubic meter,
-      dominant pollutant is {zone.dominantPollutant},
-      inversion risk is {zone.inversionRisk ? 'Active hazard' : 'Normal atmospheric mixing'}.
+      Sector {zone.zoneName}: AQI is {zone.aqi}, Category {zone.category}, PM2.5 is {zone.pm25}{' '}
+      micrograms per cubic meter, dominant pollutant is {zone.dominantPollutant}, inversion risk is{' '}
+      {zone.inversionRisk ? 'Active hazard' : 'Normal atmospheric mixing'}.
     </li>
   ))}
-</ul>
+</ul>;
 
-{/* 2. Visual Graphic Twin (Marked aria-hidden="true") */}
+{
+  /* 2. Visual Graphic Twin (Marked aria-hidden="true") */
+}
 <svg viewBox="0 0 600 320" aria-hidden="true" role="presentation" className="w-full">
   {/* Render heatmap nodes and gradients */}
-</svg>
+</svg>;
 ```
 
 ### B. Pollutant Sparklines
+
 Every inline sparkline renders a hidden textual readout conveying minimum, maximum, and latest telemetry values:
+
 ```tsx
 <span className="sr-only">
   {label}: values ranging from {min} to {max}, latest reading {values[values.length - 1]}
@@ -148,7 +154,9 @@ All user inputs (room floor area, CADR rating, transit waypoint selects, languag
    Used during GenAI schedule generation:
    ```tsx
    <div aria-live="polite" aria-busy={isLoading} className="sr-only">
-     {isLoading ? 'Generating personalized air quality daily schedule with Gemini AI…' : 'Schedule ready.'}
+     {isLoading
+       ? 'Generating personalized air quality daily schedule with Gemini AI…'
+       : 'Schedule ready.'}
    </div>
    ```
 

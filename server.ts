@@ -11,14 +11,26 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { insightCache, hashPayload, pruneCache } from './server/cache';
-import { validateZone, validatePersona, sanitizeText } from './server/validators';
-import { helmetMiddleware, corsMiddleware, aiRateLimiter, safeErrorHandler } from './server/middleware';
+import {
+  isRecord,
+  sanitizeText,
+  validateAdvisoryBody,
+  validatePersona,
+  validateZone,
+} from './server/validators';
+import {
+  helmetMiddleware,
+  corsMiddleware,
+  aiRateLimiter,
+  safeErrorHandler,
+} from './server/middleware';
 import { getAiRoutineInsights, getEmergencyAdvisoryText } from './server/aiService';
+import { logger } from './server/logger';
 
 dotenv.config();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const currentFilename = fileURLToPath(import.meta.url);
+const currentDirname = path.dirname(currentFilename);
 
 export const app = express();
 const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3001;
@@ -40,19 +52,27 @@ app.get('/api/health', (_req: Request, res: Response) => {
 
 // 3. Routine Insights Endpoint
 app.post('/api/routine-insights', aiRateLimiter, async (req: Request, res: Response) => {
-  const { persona, zone, language = 'en' } = req.body;
-  if (!validateZone(zone)) {
-    return res.status(400).json({ error: 'Invalid zone telemetry payload or out-of-range values.' });
+  if (!isRecord(req.body) || !validateZone(req.body.zone)) {
+    return res
+      .status(400)
+      .json({ error: 'Invalid zone telemetry payload or out-of-range values.' });
   }
-  if (!validatePersona(persona)) {
+  if (!validatePersona(req.body.persona)) {
     return res.status(400).json({ error: 'Invalid persona profile payload.' });
   }
+  const { persona, zone, language = 'en' } = req.body;
 
   const cleanLang = sanitizeText(language, 10) || 'en';
-  const cacheKey = hashPayload({ personaId: persona.id, zoneId: zone.zoneId, aqi: zone.aqi, cleanLang });
+  const cacheKey = hashPayload({
+    personaId: persona.id,
+    zoneId: zone.zoneId,
+    aqi: zone.aqi,
+    cleanLang,
+  });
 
-  if (insightCache.has(cacheKey)) {
-    return res.status(200).json(insightCache.get(cacheKey)!.data);
+  const cached = insightCache.get(cacheKey);
+  if (cached) {
+    return res.status(200).json(cached.data);
   }
 
   const result = await getAiRoutineInsights(persona, zone, cleanLang);
@@ -63,16 +83,17 @@ app.post('/api/routine-insights', aiRateLimiter, async (req: Request, res: Respo
 
 // 4. Emergency Advisory Endpoint
 app.post('/api/emergency-advisory', aiRateLimiter, async (req: Request, res: Response) => {
-  const { zone, language = 'en' } = req.body;
-  if (!validateZone(zone)) {
+  if (!validateAdvisoryBody(req.body)) {
     return res.status(400).json({ error: 'Invalid zone telemetry payload.' });
   }
+  const { zone, language = 'en' } = req.body;
 
   const cleanLang = sanitizeText(language, 10) || 'en';
   const cacheKey = hashPayload({ type: 'advisory', zoneId: zone.zoneId, aqi: zone.aqi, cleanLang });
 
-  if (insightCache.has(cacheKey)) {
-    return res.status(200).json({ advisory: insightCache.get(cacheKey)!.data });
+  const cached = insightCache.get(cacheKey);
+  if (cached) {
+    return res.status(200).json({ advisory: cached.data });
   }
 
   const advisory = await getEmergencyAdvisoryText(zone, cleanLang);
@@ -82,13 +103,15 @@ app.post('/api/emergency-advisory', aiRateLimiter, async (req: Request, res: Res
 });
 
 // 5. Static Assets & Express 5 Named Splat Fallback
-const distPath = path.join(__dirname, 'dist');
+const distPath = path.join(currentDirname, 'dist');
 app.use(express.static(distPath));
 
 app.get('*splat', (_req: Request, res: Response) => {
   res.sendFile(path.join(distPath, 'index.html'), (err) => {
     if (err) {
-      res.status(200).send('AeroGuard AI Backend Running. Build frontend with `npm run build` to serve SPA.');
+      res
+        .status(200)
+        .send('AeroGuard AI Backend Running. Build frontend with `npm run build` to serve SPA.');
     }
   });
 });
@@ -99,7 +122,7 @@ app.use(safeErrorHandler);
 // 7. Server Listener
 if (process.env.NODE_ENV !== 'test') {
   app.listen(PORT, () => {
-    console.log(`[AeroGuard AI] Backend listening on port ${PORT}`);
+    logger.info('AeroGuard AI backend listening', { port: PORT });
   });
 }
 

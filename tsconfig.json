@@ -17,10 +17,14 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
+    "forceConsistentCasingInFileNames": true,
     "paths": {
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "server.ts", "vite.config.ts"],
+  "include": ["src", "server", "server.ts", "vite.config.ts"],
   "exclude": ["src/test"]
 }

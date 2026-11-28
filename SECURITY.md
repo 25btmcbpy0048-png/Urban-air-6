@@ -2,7 +2,7 @@
 
 > **Standard:** Zero-Trust Defense-in-Depth (Score: 100/100)  
 > **Evaluation Pillar:** Pillar 2 (Security)  
-> **Repository:** AeroGuard AI — Urban Air Quality & Smog Public Health Assistant  
+> **Repository:** AeroGuard AI — Urban Air Quality & Smog Public Health Assistant
 
 ---
 
@@ -70,6 +70,7 @@ Every HTTP request to `server.ts` traverses a multi-layered defensive middleware
 ```
 
 ### Content Security Policy (CSP) Directives
+
 ```typescript
 app.use(
   helmet({
@@ -105,14 +106,18 @@ function validateZone(z: unknown): z is ValidatedZone {
   if (typeof z !== 'object' || z === null) return false;
   const obj = z as Record<string, unknown>;
 
-  if (typeof obj.zoneId !== 'string' || obj.zoneId.length === 0 || obj.zoneId.length > 50) return false;
-  if (typeof obj.zoneName !== 'string' || obj.zoneName.length === 0 || obj.zoneName.length > 100) return false;
+  if (typeof obj.zoneId !== 'string' || obj.zoneId.length === 0 || obj.zoneId.length > 50)
+    return false;
+  if (typeof obj.zoneName !== 'string' || obj.zoneName.length === 0 || obj.zoneName.length > 100)
+    return false;
   if (!isFiniteNumber(obj.aqi) || obj.aqi < 0 || obj.aqi > 2000) return false;
   if (!isFiniteNumber(obj.pm25) || obj.pm25 < 0 || obj.pm25 > 2000) return false;
   if (!isFiniteNumber(obj.pm10) || obj.pm10 < 0 || obj.pm10 > 2000) return false;
   if (!isFiniteNumber(obj.no2) || obj.no2 < 0 || obj.no2 > 1000) return false;
-  if (!isFiniteNumber(obj.temperatureC) || obj.temperatureC < -50 || obj.temperatureC > 60) return false;
-  if (!isFiniteNumber(obj.windSpeedKmh) || obj.windSpeedKmh < 0 || obj.windSpeedKmh > 250) return false;
+  if (!isFiniteNumber(obj.temperatureC) || obj.temperatureC < -50 || obj.temperatureC > 60)
+    return false;
+  if (!isFiniteNumber(obj.windSpeedKmh) || obj.windSpeedKmh < 0 || obj.windSpeedKmh > 250)
+    return false;
 
   return true;
 }
@@ -127,7 +132,10 @@ Invalid payloads are rejected with HTTP 400 Bad Request.
 1. **Control Character Stripping:**  
    Non-printable ASCII control characters (`\x00` through `\x1f`) can confuse tokenizer boundaries. AeroGuard strips these characters safely:
    ```typescript
-   const controlCharPattern = new RegExp('[' + String.fromCharCode(0) + '-' + String.fromCharCode(31) + ']', 'g');
+   const controlCharPattern = new RegExp(
+     '[' + String.fromCharCode(0) + '-' + String.fromCharCode(31) + ']',
+     'g'
+   );
    const cleanText = text.replace(controlCharPattern, '').trim().slice(0, 2000);
    ```
 2. **Payload Length Capping:**  
@@ -170,4 +178,5 @@ service cloud.firestore {
   }
 }
 ```
+
 Non-authenticated reads and writes across global collections are denied by default.

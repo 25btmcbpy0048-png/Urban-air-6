@@ -8,3 +8,4 @@ export * from './personas';
 export * from './iaq';
 export * from './community';
 export * from './translations';
+export * from './thresholds';

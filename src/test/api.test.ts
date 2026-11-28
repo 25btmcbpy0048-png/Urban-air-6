@@ -63,7 +63,7 @@ describe('Live HTTP Backend API Endpoints', () => {
 
     expect(res.status).toBe(200);
     const data = await res.json();
-    expect(data.persona).toBe(DEFAULT_PERSONAS[0].name);
+    expect(data.persona).toBe(DEFAULT_PERSONAS[0]?.name);
     expect(data.optimalOutdoorWindow).toBeDefined();
     expect(data.hourlySchedule.length).toBeGreaterThan(0);
     expect(typeof data.totalExposureScore).toBe('number');

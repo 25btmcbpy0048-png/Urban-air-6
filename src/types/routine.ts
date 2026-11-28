@@ -3,11 +3,25 @@
 // Persona profiles, hourly schedules, and GenAI routine plans
 // ============================================================
 
+export type SensitivityLevel = 'high' | 'moderate' | 'low';
+
+export type SlotRecommendation =
+  'safe-outdoor' | 'moderate-caution' | 'indoor-only' | 'mask-required';
+
+export type RiskLevel = 'low' | 'moderate' | 'high';
+
 export interface PersonaProfile {
   id: string;
   name: string;
-  subCategory: 'infant' | 'elderly' | 'asthmatic' | 'school-run' | 'cyclist' | 'transit-rider' | 'neighborhood-lead';
-  sensitivityLevel: 'high' | 'moderate' | 'low';
+  subCategory:
+    | 'infant'
+    | 'elderly'
+    | 'asthmatic'
+    | 'school-run'
+    | 'cyclist'
+    | 'transit-rider'
+    | 'neighborhood-lead';
+  sensitivityLevel: SensitivityLevel;
   preferredStartHour: number;
   preferredEndHour: number;
   description: string;
@@ -17,10 +31,10 @@ export interface RoutineHour {
   hour: number;
   timeLabel: string;
   activity: string;
-  recommendation: 'safe-outdoor' | 'moderate-caution' | 'indoor-only' | 'mask-required';
+  recommendation: SlotRecommendation;
   predictedAQI: number;
   smogDispersionFactor: number;
-  inversionLikelihood: 'low' | 'moderate' | 'high';
+  inversionLikelihood: RiskLevel;
   healthImpactNotes: string;
   environmentalOffsetNotes: string;
 }

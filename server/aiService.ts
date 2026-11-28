@@ -5,52 +5,103 @@
 
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import type { ValidatedPersona, ValidatedZone } from './validators';
+import type { DailyRoutinePlan, RiskLevel, SlotRecommendation } from '../src/types';
+import { logger } from './logger';
 
-const geminiApiKey = process.env.NODE_ENV === 'test' ? '' : (process.env.GEMINI_API_KEY || '');
+const geminiApiKey = process.env.NODE_ENV === 'test' ? '' : process.env.GEMINI_API_KEY || '';
 const aiClient = geminiApiKey ? new GoogleGenerativeAI(geminiApiKey) : null;
+
+const ROUTINE_HOURS = [7, 8, 9, 12, 14, 17, 19, 21] as const;
+
+interface SlotGuidance {
+  recommendation: SlotRecommendation;
+  activity: string;
+  healthNote: string;
+  predictedAQI: number;
+  inversionLikelihood: RiskLevel;
+}
+
+function resolveSlotGuidance(
+  hour: number,
+  zone: ValidatedZone,
+  isHighRisk: boolean,
+  isMorningInversion: boolean,
+  isMiddaySafe: boolean
+): SlotGuidance {
+  if (isMorningInversion) {
+    return {
+      recommendation: 'indoor-only',
+      activity: 'High-efficiency indoor routine (HEPA active)',
+      healthNote: `Severe morning inversion: AQI ${zone.aqi}. Alveolar lung irritation risk. Avoid door openings.`,
+      predictedAQI: Math.max(30, Math.round(zone.aqi * 1.15)),
+      inversionLikelihood: 'high',
+    };
+  }
+
+  if (isMiddaySafe && zone.aqi < 200) {
+    return {
+      recommendation: isHighRisk ? 'moderate-caution' : 'safe-outdoor',
+      activity: isHighRisk
+        ? 'Gentle outdoor walk with N95'
+        : 'Safe outdoor errands / travel window',
+      healthNote:
+        'Solar radiation has broken thermal boundary layer. Optimum daily air dispersion.',
+      predictedAQI: Math.max(30, Math.round(zone.aqi * 0.7)),
+      inversionLikelihood: 'low',
+    };
+  }
+
+  if (hour >= 17) {
+    return {
+      recommendation: isHighRisk ? 'indoor-only' : 'mask-required',
+      activity: 'Evening indoor recreation & meal preparation',
+      healthNote: 'Evening traffic peak and settling cold air elevate surface PM2.5.',
+      predictedAQI: Math.max(30, Math.round(zone.aqi)),
+      inversionLikelihood: isMiddaySafe ? 'low' : 'moderate',
+    };
+  }
+
+  return {
+    recommendation: 'moderate-caution',
+    activity: 'Indoor productive work / rest',
+    healthNote: 'Maintain HEPA filtration and seal drafts.',
+    predictedAQI: Math.max(30, Math.round(isMiddaySafe ? zone.aqi * 0.7 : zone.aqi)),
+    inversionLikelihood: isMiddaySafe ? 'low' : 'moderate',
+  };
+}
 
 function buildHourlySlots(persona: ValidatedPersona, zone: ValidatedZone) {
   const isHighRisk = persona.sensitivityLevel === 'high' || zone.aqi > 150;
   const safeStart = zone.inversionRisk ? 13 : 11;
   const safeEnd = zone.inversionRisk ? 16 : 17;
 
-  return [7, 8, 9, 12, 14, 17, 19, 21].map((h) => {
+  return ROUTINE_HOURS.map((h) => {
     const isMorningInversion = h >= 7 && h <= 10 && zone.inversionRisk;
     const isMiddaySafe = h >= safeStart && h <= safeEnd;
-
-    let recommendation: 'safe-outdoor' | 'moderate-caution' | 'indoor-only' | 'mask-required' = 'moderate-caution';
-    let activity = 'Indoor productive work / rest';
-    let healthNote = 'Maintain HEPA filtration and seal drafts.';
-
-    if (isMorningInversion) {
-      recommendation = 'indoor-only';
-      activity = 'High-efficiency indoor routine (HEPA active)';
-      healthNote = `Severe morning inversion: AQI ${zone.aqi}. Alveolar lung irritation risk. Avoid door openings.`;
-    } else if (isMiddaySafe && zone.aqi < 200) {
-      recommendation = isHighRisk ? 'moderate-caution' : 'safe-outdoor';
-      activity = isHighRisk ? 'Gentle outdoor walk with N95' : 'Safe outdoor errands / travel window';
-      healthNote = 'Solar radiation has broken thermal boundary layer. Optimum daily air dispersion.';
-    } else if (h >= 17) {
-      recommendation = isHighRisk ? 'indoor-only' : 'mask-required';
-      activity = 'Evening indoor recreation & meal preparation';
-      healthNote = 'Evening traffic peak and settling cold air elevate surface PM2.5.';
-    }
+    const guidance = resolveSlotGuidance(h, zone, isHighRisk, isMorningInversion, isMiddaySafe);
 
     return {
       hour: h,
       timeLabel: `${h.toString().padStart(2, '0')}:00`,
-      activity,
-      recommendation,
-      predictedAQI: Math.max(30, Math.round(isMorningInversion ? zone.aqi * 1.15 : isMiddaySafe ? zone.aqi * 0.7 : zone.aqi)),
+      activity: guidance.activity,
+      recommendation: guidance.recommendation,
+      predictedAQI: guidance.predictedAQI,
       smogDispersionFactor: isMiddaySafe ? 0.85 : 0.35,
-      inversionLikelihood: isMorningInversion ? 'high' : isMiddaySafe ? 'low' : 'moderate',
-      healthImpactNotes: healthNote,
+      inversionLikelihood: guidance.inversionLikelihood,
+      healthImpactNotes: guidance.healthNote,
       environmentalOffsetNotes: 'Shifted travel to public electric transit, avoiding 1.8 kg CO2.',
     };
   });
 }
 
-export function generateHeuristicRoutine(persona: ValidatedPersona, zone: ValidatedZone, language: string) {
+/**
+ * Generates a deterministic heuristic daily smog-defense routine when Gemini AI is unavailable.
+ */
+export function generateHeuristicRoutine(
+  persona: ValidatedPersona,
+  zone: ValidatedZone,
+  _language: string
+): DailyRoutinePlan {
   const isHighRisk = persona.sensitivityLevel === 'high' || zone.aqi > 150;
   const safeStart = zone.inversionRisk ? 13 : 11;
   const safeEnd = zone.inversionRisk ? 16 : 17;
@@ -58,7 +109,6 @@ export function generateHeuristicRoutine(persona: ValidatedPersona, zone: Valida
   return {
     generatedAt: Date.now(),
     persona: persona.name,
-    language,
     optimalOutdoorWindow: {
       startHour: safeStart,
       endHour: safeEnd,
@@ -76,7 +126,14 @@ export function generateHeuristicRoutine(persona: ValidatedPersona, zone: Valida
   };
 }
 
-export async function getAiRoutineInsights(persona: ValidatedPersona, zone: ValidatedZone, cleanLang: string) {
+/**
+ * Calls Gemini AI for personalized routine insights, falling back to deterministic heuristics on error.
+ */
+export async function getAiRoutineInsights(
+  persona: ValidatedPersona,
+  zone: ValidatedZone,
+  cleanLang: string
+): Promise<ReturnType<typeof generateHeuristicRoutine>> {
   if (aiClient) {
     try {
       const model = aiClient.getGenerativeModel({ model: 'gemini-3.1-flash-lite' });
@@ -91,15 +148,25 @@ Return ONLY a strict valid JSON object matching this structure:
 
       const aiResponse = await model.generateContent(prompt);
       const jsonMatch = aiResponse.response.text().match(/\{[\s\S]*\}/);
-      if (jsonMatch) return JSON.parse(jsonMatch[0]);
+      if (jsonMatch) {
+        return JSON.parse(jsonMatch[0]) as ReturnType<typeof generateHeuristicRoutine>;
+      }
     } catch (err) {
-      console.error('[AI GATEWAY LOG] Routine generation fallback triggered:', err);
+      logger.warn('AI routine generation fallback triggered', {
+        reason: err instanceof Error ? err.message : 'Unknown error',
+      });
     }
   }
   return generateHeuristicRoutine(persona, zone, cleanLang);
 }
 
-export async function getEmergencyAdvisoryText(zone: ValidatedZone, cleanLang: string): Promise<string> {
+/**
+ * Generates an emergency public-safety smog broadcast advisory via Gemini AI or deterministic fallback.
+ */
+export async function getEmergencyAdvisoryText(
+  zone: ValidatedZone,
+  cleanLang: string
+): Promise<string> {
   if (aiClient) {
     try {
       const model = aiClient.getGenerativeModel({ model: 'gemini-3.1-flash-lite' });
@@ -108,7 +175,9 @@ export async function getEmergencyAdvisoryText(zone: ValidatedZone, cleanLang: s
       const text = aiResponse.response.text().trim();
       if (text) return text;
     } catch (err) {
-      console.error('[AI ADVISORY LOG] Falling back to default advisory:', err);
+      logger.warn('AI advisory generation fallback triggered', {
+        reason: err instanceof Error ? err.message : 'Unknown error',
+      });
     }
   }
   return `EMERGENCY SMOG ADVISORY: ${zone.zoneName} is reporting AQI ${zone.aqi} (PM2.5: ${zone.pm25} µg/m³). Severe boundary layer inversion detected. All schools should suspend outdoor recreation. High-risk residents must seal room perimeters and run HEPA air filtration. Commuters should avoid open-air cycling and switch to underground metro lines.`;

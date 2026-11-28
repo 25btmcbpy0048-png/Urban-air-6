@@ -18,9 +18,16 @@ repos:
 
       - id: typecheck
         name: typescript typecheck
-        entry: npx tsc -b
+        entry: npm run typecheck
         language: system
         types: [ts, tsx]
+        pass_filenames: false
+
+      - id: prettier
+        name: prettier format check
+        entry: npm run format:check
+        language: system
+        types_or: [javascript, ts, tsx, json, css, markdown, yaml]
         pass_filenames: false
 
       - id: vitest

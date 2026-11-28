@@ -6,7 +6,8 @@
 
 import { memo } from 'react';
 import type { UrbanZone } from '@/types';
-import { getAQIColor } from '@/lib/aqiCompute';
+import { calculateAQICategory } from '@/lib/compute';
+import { AQI_STYLE_BY_CATEGORY } from '@/lib/constants';
 
 interface ZoneCardProps {
   zone: UrbanZone;
@@ -14,16 +15,14 @@ interface ZoneCardProps {
   onSelect: (zoneId: string) => void;
 }
 
-export const ZoneCard = memo(function ZoneCard({
-  zone,
-  isSelected,
-  onSelect,
-}: ZoneCardProps) {
-  const aqiColor = getAQIColor(zone.aqi);
+/**
+ * Memoized urban zone status card with AQI badge and inversion risk indicator.
+ */
+export const ZoneCard = memo(function ZoneCard({ zone, isSelected, onSelect }: ZoneCardProps) {
+  const aqiStyle = AQI_STYLE_BY_CATEGORY[calculateAQICategory(zone.aqi)];
 
   return (
-    <div
-      role="article"
+    <article
       aria-label={`${zone.zoneName} air quality status`}
       className={`rounded-2xl border p-4 flex flex-col justify-between gap-3 transition-all ${
         isSelected
@@ -39,10 +38,9 @@ export const ZoneCard = memo(function ZoneCard({
           </p>
         </div>
         <div
-          className="px-2.5 py-1 rounded-xl text-xs font-black text-white flex items-center gap-1 shadow-inner"
-          style={{ backgroundColor: `${aqiColor}25`, borderColor: aqiColor, borderWidth: '1px' }}
+          className={`px-2.5 py-1 rounded-xl text-xs font-black text-white flex items-center gap-1 shadow-inner ${aqiStyle.badgeClass}`}
         >
-          <span className="w-2 h-2 rounded-full" style={{ backgroundColor: aqiColor }} aria-hidden="true" />
+          <span className={`w-2 h-2 rounded-full ${aqiStyle.dotClass}`} aria-hidden="true" />
           <span>AQI {zone.aqi}</span>
         </div>
       </div>
@@ -81,6 +79,6 @@ export const ZoneCard = memo(function ZoneCard({
       >
         {isSelected ? 'Active Telemetry' : 'Switch Telemetry'}
       </button>
-    </div>
+    </article>
   );
 });

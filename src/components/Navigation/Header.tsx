@@ -5,10 +5,10 @@
 // ============================================================
 
 import { memo } from 'react';
-import { useAppContext } from '@/context/AppContext';
+import { useAppContext } from '@/context/useAppContext';
 import { TabId, Language, AccessibilityMode } from '@/types';
-import { TRANSLATIONS } from '@/lib/constants';
-import { getAQIColor } from '@/lib/aqiCompute';
+import { TRANSLATIONS, AQI_STYLE_BY_CATEGORY } from '@/lib/constants';
+import { calculateAQICategory } from '@/lib/compute';
 
 export const Header = memo(function Header() {
   const {
@@ -21,8 +21,8 @@ export const Header = memo(function Header() {
     setAccessibilityMode,
   } = useAppContext();
 
-  const t = TRANSLATIONS[language] || TRANSLATIONS.en;
-  const aqiColor = getAQIColor(selectedZone.aqi);
+  const t = TRANSLATIONS[language] ?? TRANSLATIONS['en'] ?? {};
+  const aqiStyle = AQI_STYLE_BY_CATEGORY[calculateAQICategory(selectedZone.aqi)];
 
   const tabs = [
     { id: TabId.Dashboard, label: t.tabDashboard || 'Air Telemetry', icon: '📡' },
@@ -49,7 +49,10 @@ export const Header = memo(function Header() {
                 {t.appTitle || 'AeroGuard AI'}
               </span>
               <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-500/30">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
+                <span
+                  className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"
+                  aria-hidden="true"
+                />
                 LIVE
               </span>
             </div>
@@ -62,13 +65,10 @@ export const Header = memo(function Header() {
         {/* Selected Zone Quick Telemetry & Control Badges */}
         <div className="flex items-center gap-3">
           <div
-            className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl border bg-slate-900/80 text-xs"
-            style={{ borderColor: `${aqiColor}60` }}
+            className={`hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl border bg-slate-900/80 text-xs ${aqiStyle.headerBorderClass}`}
           >
             <span className="text-slate-400">{selectedZone.zoneName}:</span>
-            <span className="font-black text-white" style={{ color: aqiColor }}>
-              AQI {selectedZone.aqi}
-            </span>
+            <span className={`font-black ${aqiStyle.textClass}`}>AQI {selectedZone.aqi}</span>
           </div>
 
           {/* Language Selector */}
@@ -82,10 +82,18 @@ export const Header = memo(function Header() {
               onChange={(e) => setLanguage(e.target.value as Language)}
               className="bg-transparent text-xs text-slate-200 font-semibold px-2 py-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
             >
-              <option value={Language.English} className="bg-slate-900 text-white">English (EN)</option>
-              <option value={Language.Hindi} className="bg-slate-900 text-white">हिन्दी (HI)</option>
-              <option value={Language.Arabic} className="bg-slate-900 text-white">العربية (AR)</option>
-              <option value={Language.Spanish} className="bg-slate-900 text-white">Español (ES)</option>
+              <option value={Language.English} className="bg-slate-900 text-white">
+                English (EN)
+              </option>
+              <option value={Language.Hindi} className="bg-slate-900 text-white">
+                हिन्दी (HI)
+              </option>
+              <option value={Language.Arabic} className="bg-slate-900 text-white">
+                العربية (AR)
+              </option>
+              <option value={Language.Spanish} className="bg-slate-900 text-white">
+                Español (ES)
+              </option>
             </select>
           </div>
 
@@ -100,10 +108,18 @@ export const Header = memo(function Header() {
               onChange={(e) => setAccessibilityMode(e.target.value as AccessibilityMode)}
               className="bg-transparent text-xs text-slate-300 font-medium px-2 py-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
             >
-              <option value={AccessibilityMode.Standard} className="bg-slate-900 text-white">Default Mode</option>
-              <option value={AccessibilityMode.HighContrast} className="bg-slate-900 text-white">High Contrast</option>
-              <option value={AccessibilityMode.ReducedMotion} className="bg-slate-900 text-white">Reduced Motion</option>
-              <option value={AccessibilityMode.ScreenReader} className="bg-slate-900 text-white">Screen Reader</option>
+              <option value={AccessibilityMode.Standard} className="bg-slate-900 text-white">
+                Default Mode
+              </option>
+              <option value={AccessibilityMode.HighContrast} className="bg-slate-900 text-white">
+                High Contrast
+              </option>
+              <option value={AccessibilityMode.ReducedMotion} className="bg-slate-900 text-white">
+                Reduced Motion
+              </option>
+              <option value={AccessibilityMode.ScreenReader} className="bg-slate-900 text-white">
+                Screen Reader
+              </option>
             </select>
           </div>
         </div>
@@ -111,7 +127,11 @@ export const Header = memo(function Header() {
 
       {/* Accessible Tab Strip */}
       <nav aria-label="Main application tabs" className="max-w-7xl mx-auto px-4">
-        <div role="tablist" aria-label="Main navigation panels" className="flex gap-1 overflow-x-auto scrollbar-none pb-0.5">
+        <div
+          role="tablist"
+          aria-label="Main navigation panels"
+          className="flex gap-1 overflow-x-auto scrollbar-none pb-0.5"
+        >
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (

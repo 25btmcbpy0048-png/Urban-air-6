@@ -121,6 +121,9 @@ describe('Community Pledge Action', () => {
     expect(pledgeButtons.length).toBeGreaterThan(0);
 
     const firstPledgeBtn = pledgeButtons[0];
+    if (!firstPledgeBtn) {
+      throw new Error('Expected at least one pledge button');
+    }
     const initialText = firstPledgeBtn.textContent;
     fireEvent.click(firstPledgeBtn);
 

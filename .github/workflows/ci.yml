@@ -27,8 +27,11 @@ jobs:
       - name: Static Code Analysis (Oxlint)
         run: npm run lint
 
-      - name: Strict TypeScript Compilation
-        run: npx tsc -b
+      - name: Code Formatting Verification (Prettier)
+        run: npm run format:check
+
+      - name: Strict TypeScript Typechecking
+        run: npm run typecheck
 
       - name: Execute Vitest Test Suite (Tiers 1-5)
         run: npm run test:run

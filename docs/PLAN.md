@@ -1,9 +1,11 @@
 # AeroGuard AI - Implementation Plan & Engineering Specifications
 
 ## 1. Executive Summary
+
 AeroGuard AI is an intelligent urban air quality and smog public health assistant designed for high-density metropolitan areas vulnerable to winter temperature inversions, particulate matter accumulation, and traffic emissions.
 
 ## 2. Core Feature Pillars
+
 1. **Hyperlocal Air Quality & Inversion Telemetry**:
    - Real-time PM2.5, PM10, NO2, CO, and O3 monitoring across municipal sectors.
    - Atmospheric temperature inversion detector predicting thermal cap traps.
@@ -29,6 +31,7 @@ AeroGuard AI is an intelligent urban air quality and smog public health assistan
    - Multilingual emergency broadcast generation in English, Hindi, Arabic, and Spanish.
 
 ## 3. Verification & CI Strategy
+
 - **Linter**: Oxlint static analysis executed with `--deny-warnings`.
 - **Type Checking**: TypeScript compiler `tsc -b` running in strict mode.
 - **Unit & Integration Tests**: 78 tests covering compute formulas, routing graphs, DOM landmarks, rendering behavior, and HTTP endpoints.

@@ -7,6 +7,8 @@ import helmet from 'helmet';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
 import type { Request, Response, NextFunction } from 'express';
+import { AppError } from './errors';
+import { logger } from './logger';
 
 const ALLOWED_ORIGINS = [
   'http://localhost:5173',
@@ -59,7 +61,21 @@ export const aiRateLimiter = rateLimit({
   message: { error: 'Too many requests, please try again in a minute.' },
 });
 
-export function safeErrorHandler(err: unknown, _req: Request, res: Response, _next: NextFunction): void {
-  console.error('[SECURITY AUDIT] Internal Server Error:', err);
-  res.status(500).json({ error: 'Internal Server Error' });
+/**
+ * Express error-handling middleware that maps AppError instances to their HTTP status
+ * and masks unexpected internal failures without leaking stack traces.
+ */
+export function safeErrorHandler(
+  err: unknown,
+  _req: Request,
+  res: Response,
+  _next: NextFunction
+): void {
+  if (err instanceof AppError) {
+    logger.warn('Operational server error', { code: err.code, statusCode: err.statusCode });
+    res.status(err.statusCode).json({ error: err.message, code: err.code });
+    return;
+  }
+  logger.error('Internal Server Error', err);
+  res.status(500).json({ error: 'Internal Server Error', code: 'INTERNAL_ERROR' });
 }

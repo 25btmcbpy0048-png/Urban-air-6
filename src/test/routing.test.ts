@@ -6,7 +6,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { dijkstraLowestExposure, type PathEdge } from '@/lib/aqiCompute';
+import { dijkstraLowestExposure, type PathEdge } from '@/lib/compute';
 import { useExposureRouting } from '@/hooks/useExposureRouting';
 import { AppContextProvider } from '@/context/AppContext';
 import { TRANSIT_GRAPH } from '@/lib/constants';
@@ -59,8 +59,8 @@ describe('useExposureRouting hook', () => {
 
     expect(result.current.originId).toBe('N-HOME');
     expect(result.current.destinationId).toBe('N-WORK');
-    expect(result.current.originNode.name).toContain('Residential Heights');
-    expect(result.current.destNode.name).toContain('City Financial Tower');
+    expect(result.current.originNode?.name).toContain('Residential Heights');
+    expect(result.current.destNode?.name).toContain('City Financial Tower');
     expect(result.current.lowestExposureResult).not.toBeNull();
     expect(result.current.pathNodes.length).toBeGreaterThan(1);
     expect(result.current.modalComparisons.length).toBe(7);
@@ -74,7 +74,7 @@ describe('useExposureRouting hook', () => {
     });
 
     expect(result.current.originId).toBe('N-PARK');
-    expect(result.current.originNode.name).toContain('Riverside Park');
+    expect(result.current.originNode?.name).toContain('Riverside Park');
     expect(result.current.lowestExposureResult?.path[0]).toBe('N-PARK');
   });
 
@@ -86,7 +86,7 @@ describe('useExposureRouting hook', () => {
     });
 
     expect(result.current.destinationId).toBe('N-METRO-HUB');
-    expect(result.current.destNode.name).toContain('Metro Interchange');
+    expect(result.current.destNode?.name).toContain('Metro Interchange');
     expect(result.current.lowestExposureResult?.path.slice(-1)[0]).toBe('N-METRO-HUB');
   });
 });

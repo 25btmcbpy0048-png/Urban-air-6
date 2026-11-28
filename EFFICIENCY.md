@@ -2,7 +2,7 @@
 
 > **Standard:** Sub-10ms Cached Latency & Zero-Bloat Bundle (Score: 100/100)  
 > **Evaluation Pillar:** Pillar 3 (Efficiency & Resource Management)  
-> **Repository:** AeroGuard AI — Urban Air Quality & Smog Public Health Assistant  
+> **Repository:** AeroGuard AI — Urban Air Quality & Smog Public Health Assistant
 
 ---
 
@@ -32,12 +32,14 @@ function pruneCache(): void {
 ```
 
 ### Measured Performance Impact
-| Request Scenario | Cold Execution (LLM Call) | Warm Execution (Cache Hit) | Latency Reduction |
-|---|---|---|---|
-| Routine Optimization (`/api/routine-insights`) | 1,240 ms | **< 8 ms** | **99.3% faster** |
-| Emergency Advisory (`/api/emergency-advisory`) | 880 ms | **< 4 ms** | **99.5% faster** |
+
+| Request Scenario                               | Cold Execution (LLM Call) | Warm Execution (Cache Hit) | Latency Reduction |
+| ---------------------------------------------- | ------------------------- | -------------------------- | ----------------- |
+| Routine Optimization (`/api/routine-insights`) | 1,240 ms                  | **< 8 ms**                 | **99.3% faster**  |
+| Emergency Advisory (`/api/emergency-advisory`) | 880 ms                    | **< 4 ms**                 | **99.5% faster**  |
 
 Verified by automated test in `src/test/api.test.ts`:
+
 ```typescript
 it('Verifies in-memory SHA-256 LRU cache hit on repeated payload', async () => { ... });
 ```
