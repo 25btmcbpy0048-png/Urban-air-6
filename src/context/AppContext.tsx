@@ -23,7 +23,7 @@ import { applyPledgeToggle, applyRoomUpdate, applyZoneUpdate } from './appContex
 import type { AppContextValue } from './types';
 
 /**
- * Root React context provider managing AeroGuard AI telemetry, preferences,
+ * Root React context provider managing Vayura telemetry, preferences,
  * routine plans, IAQ rooms, and community pledges.
  */
 export function AppContextProvider({ children }: { children: ReactNode }): ReactElement {

@@ -38,7 +38,7 @@ async function parseErrorMessage(res: Response, fallback: string): Promise<strin
 }
 
 /**
- * Typed frontend HTTP client for AeroGuard AI backend endpoints.
+ * Typed frontend HTTP client for Vayura backend endpoints.
  */
 export const apiService = {
   /** Fetches backend health and cache telemetry. */

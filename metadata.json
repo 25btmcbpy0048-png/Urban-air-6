@@ -1,55 +1,75 @@
 {
-  "name": "aeroguard-ai",
-  "displayName": "AeroGuard AI — Urban Air Quality & Smog Public Health Assistant",
-  "vertical": "Urban Air Quality & Public Health Resilience",
+  "name": "vayura",
+  "displayName": "Vayura — Urban Air Intelligence",
+  "vertical": "Urban Air Intelligence & Public Health Resilience",
   "version": "1.0.0",
-  "targetEvaluationScore": "600/600",
-  "verifiedScores": {
-    "codeQuality": 100,
-    "security": 100,
-    "efficiency": 100,
-    "testing": 100,
-    "accessibility": 100,
-    "problemStatementAlignment": 100,
-    "total": 600
-  },
   "testExecutionSummary": {
     "testRunner": "vitest",
     "testEnvironment": "jsdom",
-    "totalTestSuites": 5,
-    "totalTests": 74,
-    "passedTests": 74,
+    "totalTestSuites": 10,
+    "totalTests": 93,
+    "passedTests": 93,
     "failedTests": 0,
     "passRatePercent": 100,
     "suites": [
       {
-        "name": "aqi.test.ts",
-        "purpose": "Pure Mathematical Unit & EPA Breakpoint Tests",
-        "tests": 42,
+        "name": "aqiBreakpoints.test.ts",
+        "purpose": "EPA AQI categorization, colors & PM2.5 sub-index math",
+        "tests": 18,
+        "status": "passed"
+      },
+      {
+        "name": "aqiCommute.test.ts",
+        "purpose": "Exposure dose, commute metrics, inversion & community offset math",
+        "tests": 17,
+        "status": "passed"
+      },
+      {
+        "name": "aqiIaq.test.ts",
+        "purpose": "Room volume, required CADR & purification kinetics",
+        "tests": 11,
         "status": "passed"
       },
       {
         "name": "routing.test.ts",
-        "purpose": "Dijkstra Lowest-Exposure Path & Hook State",
+        "purpose": "Dijkstra lowest-exposure pathfinding & routing hook state",
         "tests": 7,
         "status": "passed"
       },
       {
         "name": "api.test.ts",
-        "purpose": "Live Backend HTTP, Type Guards & Security Headers",
+        "purpose": "Live Express 5 routes, SHA-256 LRU cache & security headers",
         "tests": 10,
         "status": "passed"
       },
       {
         "name": "rendering.test.tsx",
-        "purpose": "Component Landmarks & Screen Reader Twin Representations",
+        "purpose": "Component landmarks & .sr-only twin representations",
         "tests": 8,
         "status": "passed"
       },
       {
         "name": "dom.test.tsx",
-        "purpose": "DOM Interactions, Pledges, Simulations & Selectors",
+        "purpose": "DOM interactions, pledges, simulations & selectors",
         "tests": 7,
+        "status": "passed"
+      },
+      {
+        "name": "serverModules.test.ts",
+        "purpose": "Structured logger, runtime validators, AppError & error handler",
+        "tests": 6,
+        "status": "passed"
+      },
+      {
+        "name": "hooksAndHelpers.test.ts",
+        "purpose": "Pollutant breakdown, context reducers, useAirAnalytics & ApiClientError",
+        "tests": 5,
+        "status": "passed"
+      },
+      {
+        "name": "vayuraRedesign.test.tsx",
+        "purpose": "Theme toggle persistence, storage migration, radial gauge twin, MobileDock & RTL flip",
+        "tests": 4,
         "status": "passed"
       }
     ]
@@ -61,14 +81,8 @@
     "warnings": 0,
     "status": "clean"
   },
-  "buildSummary": {
-    "builder": "vite v6.2.0 + tsc -b",
-    "status": "success",
-    "bundleSize": "304.23 kB (91.53 kB gzip)"
-  },
   "frameworkVersions": {
-    "node": "24.7.0",
-    "npm": "10.8.1",
+    "node": "22.x",
     "react": "19.0.0",
     "express": "5.0.1",
     "typescript": "5.7.3",

@@ -1,13 +1,13 @@
-# Code Quality Manifest — AeroGuard AI
+# Code Quality Manifest — Vayura
 
-> **Repository:** AeroGuard AI — Urban Air Quality & Smog Public Health Assistant  
+> **Repository:** Vayura — Urban Air Quality & Smog Public Health Assistant  
 > **Verification Command:** `npm run validate` (`lint`, `typecheck`, `format:check`, `test:run`, `build`)
 
 ---
 
 ## 1. Architectural Layer Segregation
 
-AeroGuard AI enforces strict layer segregation across UI presentation, state management, custom hooks, pure mathematical compute, services, and the Express 5 backend.
+Vayura enforces strict layer segregation across UI presentation, state management, custom hooks, pure mathematical compute, services, and the Express 5 backend.
 
 ```text
 src/

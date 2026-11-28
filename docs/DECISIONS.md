@@ -1,4 +1,4 @@
-# Architecture Decision Records (ADRs) - AeroGuard AI
+# Architecture Decision Records (ADRs) - Vayura
 
 ## ADR 001: Modern Web Stack & Decoupled Architecture
 

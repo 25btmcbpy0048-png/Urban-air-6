@@ -1,68 +1,74 @@
 // ============================================================
 // src/App.tsx
-// Thin AppShell Router and Layout Orchestrator
-// Per ARCHITECTURE_PATTERNS.md §2.1 & ACCESSIBILITY.md §2
+// Thin AppShell Router and Observatory Layout Orchestrator
 // ============================================================
 
-import { memo } from 'react';
+import { memo, type ReactElement } from 'react';
 import { AppContextProvider } from '@/context/AppContext';
 import { useAppContext } from '@/context/useAppContext';
-import { TabId } from '@/types';
-import { Header } from '@/components/Navigation/Header';
-import { AlertBanner } from '@/components/shared/AlertBanner';
-import { AirTelemetryDashboard } from '@/components/Dashboard/AirTelemetryDashboard';
-import { DailyRoutineOptimizer } from '@/components/Routine/DailyRoutineOptimizer';
-import { TransitPlanner } from '@/components/Transit/TransitPlanner';
-import { IAQCenter } from '@/components/IAQ/IAQCenter';
-import { CommunityHub } from '@/components/Community/CommunityHub';
+import { ThemeProvider } from '@/context/ThemeContext';
+import { AccessibilityMode, TabId } from '@/types';
+import { TopBar } from '@/components/Shell/TopBar';
+import { SideRail } from '@/components/Shell/SideRail';
+import { MobileDock } from '@/components/Shell/MobileDock';
+import { Alert } from '@/components/ui/Alert';
+import { VayuraLogo } from '@/components/ui/icons';
+import { PulseView } from '@/components/Pulse/PulseView';
+import { RhythmView } from '@/components/Rhythm/RhythmView';
+import { RouteView } from '@/components/Route/RouteView';
+import { IndoorView } from '@/components/Indoor/IndoorView';
+import { CommonsView } from '@/components/Commons/CommonsView';
 
-const AppShell = memo(function AppShell() {
+const AppShell = memo(function AppShell(): ReactElement {
   const { activeTab, alerts, dismissAlert, accessibilityMode } = useAppContext();
 
   return (
     <div
-      className={`min-h-screen bg-transparent text-slate-100 flex flex-col justify-between ${
-        accessibilityMode === 'high-contrast' ? 'contrast-125' : ''
+      className={`min-h-screen flex flex-col justify-between pb-20 lg:pb-0 ${
+        accessibilityMode === AccessibilityMode.HighContrast ? 'contrast-125' : ''
       }`}
     >
-      {/* 1. Header with Tab Navigation */}
-      <Header />
+      <TopBar />
+      <Alert alerts={alerts} onDismiss={dismissAlert} />
 
-      {/* 2. Global Alert Banner Overlay */}
-      <AlertBanner alerts={alerts} onDismiss={dismissAlert} />
+      <div className="max-w-[1440px] w-full mx-auto flex-1 flex">
+        <SideRail />
 
-      {/* 3. Primary Semantic Landmark Viewport */}
-      <main
-        id="main-content"
-        role="tabpanel"
-        aria-labelledby={`tab-${activeTab}`}
-        tabIndex={-1}
-        className="max-w-7xl w-full mx-auto px-4 py-6 flex-1 focus:outline-none"
-      >
-        {activeTab === TabId.Dashboard && <AirTelemetryDashboard />}
-        {activeTab === TabId.Routine && <DailyRoutineOptimizer />}
-        {activeTab === TabId.Transit && <TransitPlanner />}
-        {activeTab === TabId.IAQ && <IAQCenter />}
-        {activeTab === TabId.Community && <CommunityHub />}
-      </main>
+        <main
+          id="main-content"
+          role="tabpanel"
+          aria-labelledby={`tab-${activeTab}`}
+          tabIndex={-1}
+          className="flex-1 min-w-0 px-4 md:px-6 py-6 focus:outline-none"
+        >
+          {activeTab === TabId.Dashboard && <PulseView />}
+          {activeTab === TabId.Routine && <RhythmView />}
+          {activeTab === TabId.Transit && <RouteView />}
+          {activeTab === TabId.IAQ && <IndoorView />}
+          {activeTab === TabId.Community && <CommonsView />}
+        </main>
+      </div>
 
-      {/* 4. Footer Landmark */}
+      <MobileDock />
+
       <footer
         aria-label="Application footer"
-        className="border-t border-teal-500/15 bg-[#040b14]/85 backdrop-blur-md py-6 text-xs text-slate-400"
+        className="border-t border-[var(--obs-border)] bg-[var(--obs-surface)]/70 py-5 text-xs text-[var(--obs-text-muted)]"
       >
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <span className="font-bold text-slate-400">AeroGuard AI</span>
-            <span>•</span>
-            <span>WCAG 2.2 Level AA Compliant</span>
-            <span>•</span>
-            <span>EPA Breakpoints Standardized</span>
+        <div className="max-w-[1440px] mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <VayuraLogo className="w-5 h-5" />
+            <span className="font-display font-bold text-[var(--obs-text)]">Vayura</span>
+            <span className="text-[var(--obs-text-subtle)]">•</span>
+            <span className="font-mono-num text-[11px] px-2 py-0.5 rounded-full obs-subpanel">
+              WCAG 2.2 AA
+            </span>
+            <span className="font-mono-num text-[11px] px-2 py-0.5 rounded-full obs-subpanel">
+              EPA AQI
+            </span>
           </div>
-          <div className="flex items-center gap-4 text-slate-400">
-            <span>Server-side Gemini 3.1 Flash Lite</span>
-            <span>•</span>
-            <span>Zero-Trust Architecture</span>
+          <div className="text-[11px] text-[var(--obs-text-subtle)] font-mono-num">
+            React 19 • TypeScript • Vite • Express 5 • Gemini 3.1 Flash Lite
           </div>
         </div>
       </footer>
@@ -70,10 +76,13 @@ const AppShell = memo(function AppShell() {
   );
 });
 
-export default function App() {
+/** Root Vayura application component. */
+export default function App(): ReactElement {
   return (
-    <AppContextProvider>
-      <AppShell />
-    </AppContextProvider>
+    <ThemeProvider>
+      <AppContextProvider>
+        <AppShell />
+      </AppContextProvider>
+    </ThemeProvider>
   );
 }

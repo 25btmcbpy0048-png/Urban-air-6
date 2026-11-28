@@ -2,19 +2,18 @@
 // src/test/rendering.test.tsx
 // Tier 3: Component Layout & Accessibility Rendering Tests
 // Verifies semantic landmarks and WCAG 2.2 AA twin representations
-// Per TESTING_STANDARDS.md §3 (Tier 3)
 // ============================================================
 
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import App from '@/App';
 import { AppContextProvider } from '@/context/AppContext';
-import { AirTelemetryDashboard } from '@/components/Dashboard/AirTelemetryDashboard';
-import { DailyRoutineOptimizer } from '@/components/Routine/DailyRoutineOptimizer';
-import { TransitPlanner } from '@/components/Transit/TransitPlanner';
-import { IAQCenter } from '@/components/IAQ/IAQCenter';
-import { CommunityHub } from '@/components/Community/CommunityHub';
-import { Sparkline } from '@/components/shared/Sparkline';
+import { PulseView } from '@/components/Pulse/PulseView';
+import { RhythmView } from '@/components/Rhythm/RhythmView';
+import { RouteView } from '@/components/Route/RouteView';
+import { IndoorView } from '@/components/Indoor/IndoorView';
+import { CommonsView } from '@/components/Commons/CommonsView';
+import { Sparkline } from '@/components/ui/Sparkline';
 
 describe('App Root Layout Rendering', () => {
   it('renders App shell with header, main landmark, and footer', () => {
@@ -22,16 +21,16 @@ describe('App Root Layout Rendering', () => {
     expect(screen.getByRole('banner', { name: /application header/i })).toBeInTheDocument();
     expect(screen.getByRole('tabpanel')).toBeInTheDocument();
     expect(screen.getByRole('contentinfo', { name: /application footer/i })).toBeInTheDocument();
-    expect(screen.getAllByText('AeroGuard AI').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('Vayura').length).toBeGreaterThan(0);
     expect(screen.getByText('LIVE')).toBeInTheDocument();
   });
 });
 
-describe('AirTelemetryDashboard Rendering', () => {
+describe('PulseView Rendering', () => {
   it('renders section landmark, KPI header, and simulated controls', () => {
     render(
       <AppContextProvider>
-        <AirTelemetryDashboard />
+        <PulseView />
       </AppContextProvider>
     );
 
@@ -43,7 +42,7 @@ describe('AirTelemetryDashboard Rendering', () => {
   it('renders screen reader twin (.sr-only) for SVG heatmap (WCAG Twin Representation)', () => {
     render(
       <AppContextProvider>
-        <AirTelemetryDashboard />
+        <PulseView />
       </AppContextProvider>
     );
 
@@ -63,26 +62,28 @@ describe('Sparkline Component Rendering', () => {
   });
 });
 
-describe('DailyRoutineOptimizer Rendering', () => {
+describe('RhythmView Rendering', () => {
   it('renders persona profile selector chips and generate AI button', () => {
     render(
       <AppContextProvider>
-        <DailyRoutineOptimizer />
+        <RhythmView />
       </AppContextProvider>
     );
 
     expect(screen.getByText(/GenAI Daily Routine & Smog Exposure Optimizer/i)).toBeInTheDocument();
     expect(screen.getByText('Asthmatic Child & Family')).toBeInTheDocument();
     expect(screen.getByText('Newborn Infant & Nursing Mother')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Generate Smart Schedule/i })).toBeInTheDocument();
+    expect(
+      screen.getAllByRole('button', { name: /Generate Smart Schedule/i }).length
+    ).toBeGreaterThan(0);
   });
 });
 
-describe('TransitPlanner Rendering', () => {
-  it('renders route waypoints selectors, breadcrumb path, and comparison table', () => {
+describe('RouteView Rendering', () => {
+  it('renders route waypoints selectors, SVG path twin, and comparison table', () => {
     render(
       <AppContextProvider>
-        <TransitPlanner />
+        <RouteView />
       </AppContextProvider>
     );
 
@@ -94,11 +95,11 @@ describe('TransitPlanner Rendering', () => {
   });
 });
 
-describe('IAQCenter Rendering', () => {
+describe('IndoorView Rendering', () => {
   it('renders CADR calculator, room parameter inputs, and DIY hack cards', () => {
     render(
       <AppContextProvider>
-        <IAQCenter />
+        <IndoorView />
       </AppContextProvider>
     );
 
@@ -109,11 +110,11 @@ describe('IAQCenter Rendering', () => {
   });
 });
 
-describe('CommunityHub Rendering', () => {
+describe('CommonsView Rendering', () => {
   it('renders collective impact counters, emergency advisories, and neighborhood pledges', () => {
     render(
       <AppContextProvider>
-        <CommunityHub />
+        <CommonsView />
       </AppContextProvider>
     );
 

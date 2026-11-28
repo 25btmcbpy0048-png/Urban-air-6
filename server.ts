@@ -1,6 +1,6 @@
 // ============================================================
 // server.ts
-// Express 5 Backend Gateway for AeroGuard AI
+// Express 5 Backend Gateway for Vayura
 // Enforces OWASP Top 10, CWE-209 safe error handling,
 // SHA-256 LRU cache (100-entries), rate limiting, and server-side AI
 // Per SECURITY.md, EFFICIENCY.md, and docs/DECISIONS.md ADR-003
@@ -111,7 +111,7 @@ app.get('*splat', (_req: Request, res: Response) => {
     if (err) {
       res
         .status(200)
-        .send('AeroGuard AI Backend Running. Build frontend with `npm run build` to serve SPA.');
+        .send('Vayura Backend Running. Build frontend with `npm run build` to serve SPA.');
     }
   });
 });
@@ -122,7 +122,7 @@ app.use(safeErrorHandler);
 // 7. Server Listener
 if (process.env.NODE_ENV !== 'test') {
   app.listen(PORT, () => {
-    logger.info('AeroGuard AI backend listening', { port: PORT });
+    logger.info('Vayura backend listening', { port: PORT });
   });
 }
 

@@ -1,4 +1,4 @@
-# AeroGuard AI Code Quality Audit Report
+# Vayura Code Quality Audit Report
 
 **Verification Command:** `npm run validate`  
 **Audit Status: Passing (`oxlint --deny-warnings`, strict `tsc`, Prettier, 89/89 Vitest tests, Vite build)**

@@ -1,343 +1,194 @@
-# 🛡️ AeroGuard AI — Urban Air Quality & Smog Public Health Assistant
+<div align="center">
 
-## Empowering vulnerable families and urban communities to navigate winter smog inversions through GenAI routines, low-cost IAQ hacks, and clean-corridor transit planning.
+<svg width="56" height="56" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vayura logo">
+  <rect width="32" height="32" rx="8" fill="#070A10" stroke="#1E293B"/>
+  <path d="M7 12.5c3.5-3.5 7.5-3.5 11 0s7.5 3.5 7-1" stroke="#7CF5C8" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M7 19c3.5-3.5 7.5-3.5 11 0s7.5 3.5 7-1" stroke="#7CF5C8" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="24" cy="9" r="2" fill="#7CF5C8"/>
+</svg>
 
-AeroGuard AI is an enterprise-grade public health and environmental resilience platform engineered to protect urban citizens during severe winter smog episodes and industrial stagnation events. By combining real-time multi-pollutant telemetry (PM2.5, PM10, NO2, CO, O3), meteorological boundary layer inversion modeling, server-side Google Gemini intelligence, Dijkstra clean-corridor pathfinding, room-by-room CADR optimization, and collective community action pledges, AeroGuard AI empowers households to dramatically minimize airborne particulate inhalation and carbon footprints.
+# Vayura — Urban Air Intelligence
+
+**Breathe smarter through smog season.**
+
+![React 19](https://img.shields.io/badge/React-19-070A10?labelColor=121926&color=7CF5C8)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.7-070A10?labelColor=121926&color=7CF5C8)
+![Vite](https://img.shields.io/badge/Vite-6-070A10?labelColor=121926&color=7CF5C8)
+![Tailwind 4](https://img.shields.io/badge/Tailwind-v4-070A10?labelColor=121926&color=7CF5C8)
+![Gemini](https://img.shields.io/badge/Gemini-3.1_Flash_Lite-070A10?labelColor=121926&color=7CF5C8)
+![Tests](https://img.shields.io/badge/Tests-93%2F93_passing-070A10?labelColor=121926&color=22C55E)
+![WCAG 2.2 AA](https://img.shields.io/badge/WCAG-2.2_AA-070A10?labelColor=121926&color=7CF5C8)
+![License](https://img.shields.io/badge/License-Public-070A10?labelColor=121926&color=9AA5B8)
+
+</div>
 
 ---
 
-## Architecture Flow Diagram
+## Screenshots
 
-```text
-┌────────────────────────────────────────────────────────────────────────┐
-│                        CLIENT LAYER (Browser)                          │
-│                                                                        │
-│   ┌────────────────────────────────────────────────────────────────┐   │
-│   │                 AppShell (React 19 + TypeScript)               │   │
-│   │      AppContext (Language, AccessibilityMode, Zones, Tab)      │   │
-│   └────────────────────────────────────────────────────────────────┘   │
-│                 │                                  │                   │
-│                 ▼                                  ▼                   │
-│   ┌───────────────────────────┐      ┌───────────────────────────┐     │
-│   │    Domain Feature Hooks   │      │   Pure Compute Engine     │     │
-│   │   (useAirAnalytics,       │ ────►│   (src/lib/compute/)    │     │
-│   │    useExposureRouting)    │      │  • Dijkstra Clean Route   │     │
-│   └───────────────────────────┘      │  • CADR & 4 ACH Decay     │     │
-│                 │                    │  • Inversion Lapse Rates  │     │
-│                 ▼                    │  • Inhaled Particulate    │     │
-│   ┌───────────────────────────┐      └───────────────────────────┘     │
-│   │   Presentation Layer      │                    ▲                   │
-│   │  • Native SVG Heatmap     │ ───────────────────┘                   │
-│   │  • Native SVG Sparklines  │                                        │
-│   │  • .sr-only Text Twins    │                                        │
-│   └───────────────────────────┘                                        │
-└────────────────────────────────────────────────────────────────────────┘
-                    │                                    │
-           (REST API via proxy)                 (Local Persistence)
-                    │                                    │
-                    ▼                                    ▼
-┌───────────────────────────────────────┐    ┌───────────────────────────┐
-│        BACKEND LAYER (Node.js)        │    │    CLOUD LAYER (Firebase) │
-│                                       │    │                           │
-│   ┌───────────────────────────────┐   │    │  • Firebase Auth          │
-│   │  Express 5 Security Pipeline  │   │    │  • Firestore Database     │
-│   │  • Helmet (Strict CSP)        │   │    │  • Per-User Ruleset       │
-│   │  • Dynamic CORS Allowlist     │   │    │    (/users/{uid}/**)      │
-│   │  • 15 KB Body Parser Limit    │   │    └───────────────────────────┘
-│   │  • Rate Limiter (30 req/min)  │   │
-│   └───────────────────────────────┘   │
-│                   │                   │
-│                   ▼                   │
-│   ┌───────────────────────────────┐   │
-│   │  Type & Range Sanitizer       │   │
-│   │  (validateZone, sanitizeText) │   │
-│   └───────────────────────────────┘   │
-│                   │                   │
-│                   ▼                   │
-│   ┌───────────────────────────────┐   │
-│   │ In-Memory AI Cache (SHA-256)  │   │
-│   │ (100-entry LRU Map, <10ms hit)│   │
-│   └───────────────────────────────┘   │
-│                   │ (Cache Miss)      │
-│                   ▼                   │
-│   ┌───────────────────────────────┐   │
-│   │  Google Gemini 3.1 Flash Lite │   │
-│   │  (Server-Side Execution Only) │   │
-│   └───────────────────────────────┘   │
-└───────────────────────────────────────┘
+> **TODO:** Start `npm run dev` + `npm run server:dev` and capture viewport screenshots into `docs/screenshots/` at `1440×900` (desktop) and `360×800` (mobile).
+
+| View                            | Desktop / Mobile Asset         |
+| ------------------------------- | ------------------------------ |
+| Pulse (Home Observatory)        | `docs/screenshots/pulse.png`   |
+| Rhythm (AI Daily Schedule)      | `docs/screenshots/rhythm.png`  |
+| Route (Dijkstra Corridor Graph) | `docs/screenshots/route.png`   |
+| Indoor (CADR & Window Strip)    | `docs/screenshots/indoor.png`  |
+| Commons (Pledges & Ticker)      | `docs/screenshots/commons.png` |
+| Mobile Dock (`360px`)           | `docs/screenshots/mobile.png`  |
+
+---
+
+## Why Vayura
+
+- **Generic AQI numbers miss microclimate traps:** Morning thermal inversions trap fine particulates (`PM2.5`) at street level even when regional averages look moderate.
+- **LLMs hallucinate environmental math:** Vayura keeps EPA breakpoints, CADR decay equations, and Dijkstra exposure weights in deterministic pure TypeScript, using Gemini strictly for personalized guidance.
+- **Indoor air is ignored:** Families lack clear room-by-room purifier sizing (`4 ACH`) and low-cost DIY filtration alternatives during severe spikes.
+- **Public health tools are rarely accessible:** Vayura ships WCAG 2.2 AA contrast in dark and light themes, `.sr-only` data twins for every SVG, and RTL Arabic support.
+
+### Who It Is For
+
+- **Vulnerable Households:** Parents of infants, asthmatics, and elderly residents needing safe outdoor windows and indoor filtration targets.
+- **Daily Commuters:** Cyclists, walkers, and transit riders comparing inhaled `PM2.5` dose across routes and modes.
+- **Neighborhood Leads:** Community organizers coordinating emission-abatement pledges and multilingual emergency broadcasts.
+
+---
+
+## Feature Tour
+
+| Module      | What it does                                                                                                               | Key tech                                                             |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| **Pulse**   | Animated EPA radial gauge (`0–500`), spatial sector heat grid, 5-pollutant sparklines with deltas, and smog/wind simulator | `useAirAnalytics`, SVG radial gauge, `buildPollutantBreakdown`       |
+| **Rhythm**  | Illustrated persona picker, hourly schedule timeline with "now" marker, expandable rationale, and sticky summary           | `PersonaPicker`, `DayTimeline`, Gemini 3.1 Flash Lite + fallback     |
+| **Route**   | Corridor waypoint selector, Dijkstra lowest-exposure SVG graph, and ranked horizontal dose comparison                      | `dijkstraLowestExposure`, `calculateCommuteMetrics`, `ModeCompare`   |
+| **Indoor**  | Room CADR calculator (`4 ACH`), 60-min `PM2.5` decay curve SVG, 24-hour window strip, and numbered DIY lab                 | `calculateRequiredCADR`, `estimatePurificationTime`, `WindowPlanner` |
+| **Commons** | Live `CO₂` and `PM2.5` offset strip, alert-ticker emergency broadcasts, and interactive household pledges                  | `calculateCommunityOffset`, `BroadcastPanel`, `PledgeTile`           |
+
+---
+
+## How It Works
+
+```mermaid
+flowchart LR
+  UI["React 19 Observatory UI (Pulse, Rhythm, Route, Indoor, Commons)"] --> Hooks["Domain Hooks & Context (AppContext, ThemeContext)"]
+  Hooks --> Compute["Pure Compute Engine (src/lib/compute/)"]
+  Hooks --> Storage["localStorage (vayura_*_v1 + migration)"]
+  Hooks --> API["apiService (Typed HTTP Client)"]
+  API --> Server["Express 5 Gateway (server.ts)"]
+  Server --> Guard["Helmet + CORS + Rate Limit + Type Guards"]
+  Guard --> Cache["SHA-256 LRU Cache (100 entries)"]
+  Cache --> Gemini["Gemini 3.1 Flash Lite / Heuristic Fallback"]
 ```
 
----
-
-## 1. Chosen Vertical
-
-### Selected Problem Domain
-
-**Urban Air Quality, Public Health Resilience, and Environmental Justice.**  
-Megacities across South Asia, East Asia, Europe, and North America routinely suffer severe winter smog events where ground-level particulate matter (PM2.5) exceeds WHO safe thresholds by 10× to 30×.
-
-### Problem Being Addressed
-
-1. **Atmospheric Temperature Inversions:** Nocturnal radiation cooling traps industrial and vehicle emissions beneath a warm boundary cap, creating hazardous smog zones in the human breathing zone.
-2. **Pulmonary Vulnerability:** Vulnerable populations (children with asthma, nursing mothers, the elderly with cardiovascular conditions) lack actionable guidance on safe outdoor windows.
-3. **Commuter Exposure Traps:** Pedestrians and cyclists unknowingly exercise in heavy diesel canyons during peak stagnation, inhaling toxic alveolar-deposited particles.
-4. **Indoor Air Gaps:** Families cannot afford $300+ commercial air purifiers and open windows during early morning inversion peaks, unintentionally worsening indoor air quality.
-
-### Target Users & Stakeholders
-
-- **Vulnerable Families:** Parents of young children, elderly relatives, and asthmatic patients requiring safe outdoor windows, indoor air purification hacks, and exposure minimization.
-- **Urban Commuters:** Professionals choosing between metro, walking, cycling, and electric transit during peak smog inversions.
-- **Community Coordinators / Neighborhood Leads:** Local organizers managing smog alerts, collective emission pledges, and vulnerable neighbor wellness check-ins.
-
-### Why the Solution Is Relevant
-
-Standard weather and air apps report static citywide AQI numbers without explaining the physiological impact, without analyzing thermal inversion boundary mechanics, and without offering actionable, cost-effective mitigation options like the Corsi-Rosenthal DIY HEPA retrofit or Dijkstra clean-corridor transit routing.
+1. **Local State & Migration:** `storageService` migrates any legacy keys into `vayura_*_v1` and hydrates zones, rooms, personas, and pledges.
+2. **Deterministic Math:** `src/lib/compute/` computes EPA sub-indices, inversion lapse rates, Dijkstra exposure paths, and CADR decay curves with zero side effects.
+3. **Observatory Rendering:** Components consume CSS design tokens (`dark` / `light` via `vayura_theme_v1`) and pair every SVG with an `.sr-only` text twin.
+4. **Zero-Trust AI Proxy:** `apiService` posts validated zone and persona payloads to Express 5 (`/api/routine-insights`, `/api/emergency-advisory`).
+5. **Cached Synthesis & Fallback:** `server.ts` checks the 100-entry SHA-256 LRU cache and calls Gemini 3.1 Flash Lite, falling back to deterministic heuristics if offline.
 
 ---
 
-## 2. Approach and Logic
-
-### Overall Implementation Approach
-
-AeroGuard AI is structured as a decoupled full-stack platform:
-
-- **Client Layer:** Ultra-lightweight React 19 application using Tailwind CSS v4, custom native SVG visualizers (zero external charting libraries), and accessible twin representation.
-- **Pure Compute Layer (`src/lib/compute/`):** 100% deterministic, side-effect-free algorithms for EPA sub-indexes, CADR mass balance equations, and Dijkstra route optimization.
-- **Defensive Backend Gateway (`server.ts`):** Express 5 server enforcing zero-trust perimeter defenses, 15 KB JSON caps, rate limiting (30 req/min), type guards, SHA-256 LRU response caching (<10ms), and server-side Google Gemini execution.
-
-### Key Architecture Decisions & Trade-offs
-
-1. **Server-Side AI Model Key Custody:** LLM credentials are strictly confined to `server.ts`. Client JavaScript has zero access to private keys.
-2. **Zero Heavy Visualization Libraries:** Chart.js, Recharts, and D3 were eliminated. Trends and heatmaps are authored as lightweight inline SVGs paired with `.sr-only` text twins (WCAG 2.2 AA Twin Representation).
-3. **In-Memory SHA-256 LRU Caching:** High-frequency, identical requests are cached using a 16-character SHA-256 hash key (100 entries max), slashing latency from ~1,200ms to <8ms and protecting API quotas.
-4. **CWE-209 Information Disclosure Mitigation:** Global error middleware intercepts exceptions, logs details server-side, and returns a safe generic `{ error: 'Internal Server Error' }`.
-
-### Core Algorithms & Workflows
-
-- **EPA Piecewise Linear Interpolation (`calculatePM25SubIndex`):** Converts fine PM2.5 concentrations (µg/m³) into official EPA AQI scales (0–500).
-- **Atmospheric Inversion Modeling (`evaluateInversionRisk`):** Analyzes surface and boundary-layer temperature lapse rates ($T_{upper} - T_{ground}$) alongside wind speed stagnation ($< 6$ km/h) to predict surface smog trapping.
-- **Dijkstra Lowest-Exposure Pathfinding (`dijkstraLowestExposure`):** Computes minimal cumulative exposure $\sum (\text{distance} \times \text{exposureRate})$ across an urban network, prioritizing underground metro links and routing away from highway diesel bottlenecks.
-- **Single-Compartment Air Purification Decay (`estimatePurificationTime`):** First-order differential mass-balance formula:
-  $$t = \left(-\ln(1 - \eta) \times \frac{V}{\text{CADR}}\right) \times 60$$
-
-### Technology Stack
-
-| Component                 | Technology     | Version        | Purpose                                    |
-| ------------------------- | -------------- | -------------- | ------------------------------------------ |
-| **Frontend Framework**    | React          | 19.0.0         | High-performance component rendering       |
-| **Language & Strictness** | TypeScript     | 5.7.3          | Strict compiler flags, zero `any` policy   |
-| **Build & Dev Tool**      | Vite           | 6.2.0          | Sub-second HMR and production bundling     |
-| **Styling & Theme**       | Tailwind CSS   | 4.0.9          | Dark Stadium/Urban Canvas styling system   |
-| **Backend Gateway**       | Express        | 5.0.1          | REST API, static asset serving, middleware |
-| **GenAI Intelligence**    | Google Gemini  | 3.1 Flash Lite | Server-side structured scheduling & advice |
-| **Static Code Linter**    | Oxlint         | 1.94.0         | Zero errors, zero warnings static analysis |
-| **Test Runner**           | Vitest + JSDOM | 3.2.7          | 5-tier test automation, 100% pass rate     |
-
----
-
-## 3. How the Solution Works
-
-### Main Application Modules
-
-#### 1. Hyperlocal AQI & Smog Telemetry Dashboard
-
-- Tracks PM2.5, PM10, NO2, CO, and O3 across 5 urban sectors (Central Business District, North Industrial Belt, Greenwood Residential, Riverside Eco-Park, Grand Transit Interchange).
-- Native SVG AQI Heatmap and 7-hour pollutant sparklines color-coded by EPA thresholds.
-- Paired `.sr-only` text lists for complete screen reader accessibility.
-- Interactive telemetry simulator buttons ("Simulate Winter Smog Spike" / "Simulate Solar Wind Cleansing").
-
-#### 2. GenAI Daily Routine & Exposure Optimizer
-
-- Generates hour-by-hour schedules tailored to vulnerability personas: Asthmatic Child, Newborn Infant, Elderly Relative, School Run Coordinator, Daily Commuter, and Community Lead.
-- Pinpoints optimal outdoor windows (1:00 PM – 4:00 PM) when solar convection breaks nocturnal inversion caps.
-- Explains clinical physiological impacts and carbon offsets.
-
-#### 3. Low-Emission Commute & Transit Planner
-
-- Multi-modal exposure comparison table evaluating Metro, Electric Bus, Diesel Bus, Cycling, Walking, EV, and Gasoline Car.
-- Dijkstra pathfinder identifying lowest-pollution routes avoiding surface diesel bottlenecks.
-
-#### 4. Indoor Air Quality (IAQ) & Low-Cost Hack Center
-
-- Room-by-room CADR calculator determining required airflow for 4 Air Changes per Hour (ACH) and purification clearance duration.
-- Detailed open-source blueprints for the DIY Corsi-Rosenthal Box ($40 DIY HEPA retrofit delivering 350 m³/h).
-- Smart window-opening timetable advising against morning inversion ventilation.
-
-#### 5. Community Action & Collective Impact Hub
-
-- Neighborhood emission reduction pledges (carpooling, clean heating, dust wet-sweeping, vulnerable neighbor check-ins).
-- Live collective savings counter tracking CO2 (kg) and PM2.5 (g) averted.
-- Multilingual emergency broadcast advisories with automatic RTL layout switching.
-
-### End-to-End User Journey
-
-```text
-[Urban Telemetry & Inversion Ingestion]
-                   │
-                   ▼
-[Parameter Validation & Type Guards (server.ts)]
-                   │
-                   ▼
-[Pure Compute Engine (Dijkstra / CADR / Inversion)]
-                   │
-                   ▼
-[AI Gateway (SHA-256 LRU Cache & Gemini 3.1 Flash Lite)]
-                   │
-                   ▼
-[Responsive UI Shell (Memoized Components & Custom SVGs)]
-                   │
-                   ▼
-[Offline-First Browser Persistence (safeParse<T>)]
-```
-
-### Installation and Setup
+## Quick Start
 
 ```bash
-# Clone the repository
-git clone https://github.com/[user]/aeroguard-ai.git
-cd aeroguard-ai
-
-# Install dependencies
 npm install
-
-# Configure environment variables
-cp .env.example .env
-# Edit .env with your optional GEMINI_API_KEY and PORT
+npm run server:dev   # Terminal 1: Express 5 API gateway on :3001
+npm run dev          # Terminal 2: Vite frontend dev server on :5173
 ```
 
-### Running the Application
+### Environment Variables
 
-```bash
-# Start the full-stack development environment:
-# Terminal 1: Backend Express Server (Port 3001)
-npm run server:dev
-
-# Terminal 2: Frontend Vite Development Server (Port 5173)
-npm run dev
-```
-
-### Running Verification & Test Suites
-
-```bash
-# Run full validation pipeline (lint + typecheck + format:check + test:run + build)
-npm run validate
-
-# Run all 9 automated test suites
-npm run test:run
-
-# Run strict TypeScript typechecking (app, server, and tests)
-npm run typecheck
-
-# Run Oxlint static analysis
-npm run lint
-
-# Verify Prettier formatting
-npm run format:check
-
-# Compile production bundle
-npm run build
-```
+| Name                | Required | Description                                                               |
+| ------------------- | -------- | ------------------------------------------------------------------------- |
+| `GEMINI_API_KEY`    | No       | Server-side Google Gemini API key; deterministic fallback runs if omitted |
+| `PORT`              | No       | Express backend port (defaults to `3001`)                                 |
+| `NODE_ENV`          | No       | Runtime environment (`development`, `test`, `production`)                 |
+| `VITE_API_BASE_URL` | No       | Optional frontend API base URL override for split deployments             |
 
 ---
 
-## 4. Assumptions Made
+## Scripts
 
-### Sensor Data Standards & Baseline Parameters
-
-1. **Telemetry Delivery:** Assumed urban monitoring stations transmit JSON payloads with PM2.5 (µg/m³), PM10 (µg/m³), NO2 (ppb), CO (ppm), and O3 (ppb).
-2. **Meteorological Sensors:** Assumed ground-level and upper-boundary temperature and wind anemometer readings are available to assess thermal inversion lapse rates.
-3. **Breathing Ventilation Rates:** Assumed resting indoor respiration of 0.5 m³/h, light commuting of 0.6–1.2 m³/h, and vigorous outdoor cycling of 2.2–2.4 m³/h.
-4. **Filtration Efficiencies:** Assumed 75% for modern underground rail, 85% for sealed automotive HEPA cabins, and 0% for unshielded pedestrians.
-
-### Constraints & Known Limitations
-
-1. **Indoor Air Monitoring:** Real-time indoor particulate levels depend on room sealing; the application provides theoretical CADR mass-balance models until home IoT sensors are connected.
-2. **Gemini API Fallbacks:** If the Gemini API key is omitted or external quota is reached, `server.ts` seamlessly serves pre-computed high-fidelity heuristic routines, ensuring 100% operational uptime.
-
----
-
-## 5. Security & Defensive Architecture
-
-- **Zero-Trust AI Key Custody:** `GEMINI_API_KEY` executed server-side only.
-- **Helmet CSP:** Restricts script, style, font, and connection origins.
-- **Dynamic CORS Allowlist:** Restricts unauthorized cross-origin requests.
-- **Payload Limiting:** JSON bodies capped at 15 KB.
-- **Rate Limiting:** 30 requests per minute per IP on AI endpoints.
-- **Input Sanitization:** Strips control characters (`[\x00-\x1f]`), enforces numeric ranges.
-- **Safe Global Error Handling:** Returns generic `{ error: 'Internal Server Error' }` (CWE-209 safe).
-- **Per-User Database Rules:** `firestore.rules` isolates user records to `/users/{userId}/**`.
+| npm script             | What it does                                                                   |
+| ---------------------- | ------------------------------------------------------------------------------ |
+| `npm run dev`          | Starts Vite development server on port `5173`                                  |
+| `npm run server:dev`   | Starts Express 5 backend with `tsx watch` on port `3001`                       |
+| `npm run lint`         | Runs `oxlint --deny-warnings` across client, server, and test files            |
+| `npm run typecheck`    | Runs strict `tsc --noEmit` on `tsconfig.json` and `tsconfig.test.json`         |
+| `npm run format:check` | Verifies Prettier formatting against `.prettierrc`                             |
+| `npm run test:run`     | Executes all 10 Vitest suites (93 tests)                                       |
+| `npm run build`        | Compiles TypeScript and builds production Vite bundle into `dist/`             |
+| `npm run validate`     | Runs `lint`, `typecheck`, `format:check`, `test:run`, and `build` sequentially |
 
 ---
 
-## 6. Accessibility (WCAG 2.2 Level AA)
+## Design System ("Atmospheric Observatory")
 
-- **HTML5 Semantic Landmarks:** `<main>`, `<header>`, `<nav>`, `<section>`, `<footer>`.
-- **Twin Representation Rule:** Every visual SVG chart is paired with an adjacent `.sr-only` structured text list.
-- **Keyboard Navigation:** High-contrast `:focus-visible` emerald rings and skip-to-content anchor.
-- **ARIA Live Announcements:** Assertive alerts (`role="alert"`) for emergency smog hazard spikes.
-- **Multilingual RTL:** Dynamic `dir="rtl"` layout and font switching (`.font-arabic`) for Arabic.
-
----
-
-## 7. Automated Test Results
-
-Verified via `npm run test:run` in Vitest v3.2.7 (9 test files, 89 passing tests):
-
-| Test Suite                         | Purpose                                                     | Tests  | Status         |
-| ---------------------------------- | ----------------------------------------------------------- | ------ | -------------- |
-| `src/test/aqiBreakpoints.test.ts`  | EPA AQI categorization, colors & PM2.5 sub-index math       | 18     | ✅ Passed      |
-| `src/test/aqiCommute.test.ts`      | Exposure dose, commute metrics, inversion & community math  | 17     | ✅ Passed      |
-| `src/test/aqiIaq.test.ts`          | Room volume, required CADR & purification kinetics          | 11     | ✅ Passed      |
-| `src/test/routing.test.ts`         | Dijkstra lowest-exposure pathfinding & routing hook         | 7      | ✅ Passed      |
-| `src/test/rendering.test.tsx`      | Component layout rendering & `.sr-only` twins               | 8      | ✅ Passed      |
-| `src/test/dom.test.tsx`            | User events, simulations, selectors & pledges               | 7      | ✅ Passed      |
-| `src/test/api.test.ts`             | Live HTTP backend routes, caching & security                | 10     | ✅ Passed      |
-| `src/test/serverModules.test.ts`   | Server logger, runtime validators, AppError & error handler | 6      | ✅ Passed      |
-| `src/test/hooksAndHelpers.test.ts` | Pollutant breakdown, reducers, useAirAnalytics & ApiError   | 5      | ✅ Passed      |
-| **TOTAL**                          | **Full Automated Verification Suite**                       | **89** | **✅ 89 / 89** |
+- **Themes:** Dark default (`#070A10` ink, `#0C111B` / `#121926` surfaces, `rgba(255,255,255,0.08)` hairlines) and Paper Light (`#F6F4EF` paper, `#FFFFFF` surface, `#0B1220` ink), persisted in `vayura_theme_v1`.
+- **Color Discipline:** One brand accent (`--obs-breath`: `#7CF5C8` dark / `#0E8F6A` light) plus standardized EPA AQI band colors (`--aqi-good` through `--aqi-hazardous`).
+- **Typography:** Display `Bricolage Grotesque`, body `Inter Tight`, tabular numerals `JetBrains Mono` (`clamp(4rem, 12vw, 9rem)` hero AQI), and `Noto Sans Arabic` for RTL.
+- **Motion & Contrast:** Gauge sweeps, shimmer skeletons, and tab fade-ins are CSS/SVG-only and disabled under `@media (prefers-reduced-motion: reduce)`; `@media (forced-colors: active)` preserves borders and text.
 
 ---
 
-## 8. Verification Standards
+## Engineering Quality
 
-| Pillar            | Enforced Tooling & Evidence                                                                   |
-| ----------------- | --------------------------------------------------------------------------------------------- |
-| **Code Quality**  | `CODE_QUALITY.md`, `tsconfig.json`, `tsconfig.test.json`, `.oxlintrc.json`, `.prettierrc`     |
-| **Security**      | `SECURITY.md`, `server.ts`, `server/middleware.ts`, `server/validators.ts`, `firestore.rules` |
-| **Efficiency**    | `EFFICIENCY.md`, `server/cache.ts`, native SVG `Sparkline.tsx` & `SmogHeatmap.tsx`            |
-| **Testing**       | `TESTING.md`, `src/test/`, `npm run test:run` (89/89 passing)                                 |
-| **Accessibility** | `ACCESSIBILITY.md`, semantic HTML landmarks, `.sr-only` twins                                 |
-| **Problem Fit**   | `PROBLEM_ALIGNMENT.md`, `README.md`                                                           |
+| Pillar            | Evidence File                                | Verified Status                                                                       |
+| ----------------- | -------------------------------------------- | ------------------------------------------------------------------------------------- |
+| **Code Quality**  | [CODE_QUALITY.md](CODE_QUALITY.md)           | `oxlint --deny-warnings` (0 errors/warnings), strict `tsc`, Prettier                  |
+| **Security**      | [SECURITY.md](SECURITY.md)                   | Helmet CSP, CORS allowlist, 15 KB JSON cap, rate limit, `AppError`, `firestore.rules` |
+| **Efficiency**    | [EFFICIENCY.md](EFFICIENCY.md)               | Zero chart/icon dependencies, pure SVG visuals, SHA-256 LRU cache                     |
+| **Testing**       | [TESTING.md](TESTING.md)                     | 10 Vitest suites, 93/93 tests passing (`npm run test:run`)                            |
+| **Accessibility** | [ACCESSIBILITY.md](ACCESSIBILITY.md)         | WCAG 2.2 AA landmarks, 44px touch targets, `.sr-only` twins, RTL Arabic               |
+| **Problem Fit**   | [PROBLEM_ALIGNMENT.md](PROBLEM_ALIGNMENT.md) | EPA breakpoints, ASHRAE 4-ACH CADR, Dijkstra exposure routing                         |
 
 ---
 
-## 9. Project Directory Structure
+## Project Structure
 
 ```text
 src/
-├── components/          # Presentation components wrapped in React.memo
-│   ├── Dashboard/       # AirTelemetryDashboard, TelemetryHeroBanner, PollutantSparklinePanel, SmogHeatmap
-│   ├── Routine/         # DailyRoutineOptimizer, PersonaSelectorGrid, RoutineSummaryCards, RoutineTimeline
-│   ├── Transit/         # TransitPlanner, TransitComparisonTable
-│   ├── IAQ/             # IAQCenter, RoomCadrCalculator, WindowSchedule, DIYHackGrid
-│   ├── Community/       # CommunityHub, CollectiveImpactBanner, AdvisoryBroadcastPanel, PledgeCard
-│   ├── Navigation/      # Header (shell, tablist, language/a11y)
-│   └── shared/          # AlertBanner, Sparkline, ZoneCard
-├── context/             # AppContext.tsx, appContextObject.ts, useAppContext.ts, appContextReducers.ts, types.ts
-├── hooks/               # useAirAnalytics.ts, useExposureRouting.ts
-├── lib/                 # compute/ (pure algorithms), constants/ (domain constants & style tokens)
-├── services/            # apiService.ts (ApiClientError), storageService.ts (safeParse<T>)
-├── test/                # 9 Vitest test suites (89 tests)
-└── types/               # telemetry.ts, routine.ts, community.ts, api.ts, index.ts
-
-server/                  # aiService.ts, cache.ts, errors.ts, logger.ts, middleware.ts, validators.ts
-server.ts                # Express 5 backend with Helmet, CORS, SHA-256 cache, Gemini
-firestore.rules          # Per-user database security rules
-package.json             # Project dependencies and npm scripts (validate, lint, typecheck, format:check)
-tsconfig.json            # Strict TypeScript configuration (including server/)
-tsconfig.test.json       # Strict TypeScript configuration for Vitest test suite
-vite.config.ts           # Vite + Vitest + Tailwind CSS configuration
-.oxlintrc.json           # Oxlint ruleset (correctness, suspicious, jsx-a11y, no-console)
-.prettierrc              # Prettier formatting rules matching .editorconfig
-.env.example             # Safe environment variable documentation
+├── components/
+│   ├── Shell/           # TopBar, SideRail, MobileDock, navItems
+│   ├── Pulse/           # PulseView, AqiHero, CityHeatGrid, PollutantTrends
+│   ├── Rhythm/          # RhythmView, PersonaPicker, DayTimeline, DaySummary
+│   ├── Route/           # RouteView, ModeCompare
+│   ├── Indoor/          # IndoorView, RoomPurifier, WindowPlanner, DiyLab
+│   ├── Commons/         # CommonsView, ImpactStrip, BroadcastPanel, PledgeTile
+│   └── ui/              # Button, Chip, Card, Stat, SegmentedControl, Disclosure, Skeleton, EmptyState, Toast, Alert, ZoneTile, Sparkline, icons
+├── context/             # AppContext, appContextObject, useAppContext, appContextReducers, ThemeContext, themeContextObject, useTheme, types
+├── hooks/               # useAirAnalytics, useExposureRouting
+├── lib/
+│   ├── compute/         # Pure EPA, CADR, Dijkstra, meteorology, commute dose, pollutant breakdown engines
+│   └── constants/       # Urban zones, personas, IAQ hacks, pledges, translations, thresholds
+├── services/            # apiService (ApiClientError), storageService (vayura_*_v1 + migration)
+├── test/                # 10 Vitest test suites (93 tests)
+└── types/               # telemetry, routine, community, api contracts
+server/                  # aiService, cache, errors (AppError), logger, middleware, validators
+server.ts                # Express 5 backend gateway
 ```
+
+---
+
+## Assumptions & Limitations
+
+- **Sensor Simulation:** Urban sector readings are seeded deterministic fixtures with interactive smog-spike and dispersion controls until connected to live municipal telemetry feeds.
+- **Theoretical IAQ Modeling:** Room CADR and decay curves assume well-mixed single-compartment air and default infiltration baselines.
+- **AI Fallback:** When `GEMINI_API_KEY` is unset or unreachable, deterministic heuristic routines and localized emergency templates keep all features operational.
+
+## Roadmap
+
+- [ ] Capture `docs/screenshots/*.png` assets from running dev server
+- [ ] Connect live municipal OpenAQ / PurpleAir telemetry streams
+- [ ] Persist user pledges and room profiles to Cloud Firestore under `firestore.rules`
+- [ ] Add PWA offline service worker caching for low-connectivity regions
+
+## Contributing
+
+1. Run `npm install` and make changes on a feature branch.
+2. Ensure `npm run validate` (`lint`, `typecheck`, `format:check`, `test:run`, `build`) passes with zero warnings.
+3. Open a pull request with updated tests and documentation.
+
+## License
+
+Released under the [Vayura Public License](LICENSE).
